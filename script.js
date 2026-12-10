@@ -1,297 +1,271 @@
-
-/* =================================
-   ULTIMATE LABS - JAVASCRIPT
-================================= */
+/* =========================================
+   ULTIMATE LAB — MAIN JAVASCRIPT
+========================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // ELEMENTS
-    const html = document.documentElement;
-
-    const themeToggle = document.getElementById("themeToggle");
-    const themeIcon = document.getElementById("themeIcon");
-
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
-
-    const scrollProgress = document.getElementById("scrollProgress");
-    const backToTop = document.getElementById("backToTop");
-
-    const currentYear = document.getElementById("currentYear");
-    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    // ELEMENTOS
+    const themeToggle = document.getElementById("theme-toggle");
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+    const scrollProgress = document.getElementById("scroll-progress");
+    const backToTop = document.getElementById("back-to-top");
+    const currentYear = document.getElementById("current-year");
 
 
-    // =================================
-    // 1. THEME SYSTEM
-    // =================================
+    // =====================================
+    // THEME SYSTEM
+    // =====================================
 
     function applyTheme(theme) {
 
-        html.setAttribute("data-theme", theme);
+        document.documentElement.setAttribute("data-theme", theme);
 
-        themeIcon.textContent = theme === "dark" ? "☀" : "☾";
+        localStorage.setItem("ultimate-theme", theme);
 
-        themeToggle.setAttribute(
-            "aria-label",
-            theme === "dark" ? "Enable light mode" : "Enable dark mode"
-        );
+        if (themeToggle) {
+            themeToggle.textContent = theme === "dark" ? "☀" : "☾";
 
-        if (themeMeta) {
-            themeMeta.content = theme === "dark" ? "#111116" : "#ffffff";
+            themeToggle.setAttribute(
+                "aria-label",
+                theme === "dark"
+                    ? "Activar modo claro"
+                    : "Activar modo oscuro"
+            );
+
+            themeToggle.setAttribute(
+                "title",
+                theme === "dark"
+                    ? "Activar modo claro"
+                    : "Activar modo oscuro"
+            );
         }
     }
 
-    let savedTheme = null;
+    const savedTheme = localStorage.getItem("ultimate-theme");
 
-    try {
-        savedTheme = localStorage.getItem("ultimate-theme");
-    } catch (error) {
-        console.warn("Theme storage unavailable.");
+    applyTheme(savedTheme || "dark");
+
+    if (themeToggle) {
+        themeToggle.addEventListener("click", () => {
+
+            const currentTheme =
+                document.documentElement.getAttribute("data-theme");
+
+            const newTheme =
+                currentTheme === "dark" ? "light" : "dark";
+
+            applyTheme(newTheme);
+        });
     }
 
-    const preferredTheme = window.matchMedia(
-        "(prefers-color-scheme: dark)"
-    ).matches ? "dark" : "light";
 
-    applyTheme(savedTheme || preferredTheme);
+    // =====================================
+    // MOBILE MENU
+    // =====================================
 
-    themeToggle.addEventListener("click", () => {
+    if (menuToggle && navLinks) {
 
-        const currentTheme = html.getAttribute("data-theme");
+        menuToggle.addEventListener("click", () => {
 
-        const newTheme = currentTheme === "dark" ? "light" : "dark";
+            const isOpen = navLinks.classList.toggle("active");
 
-        applyTheme(newTheme);
+            menuToggle.textContent = isOpen ? "✕" : "☰";
 
-        try {
-            localStorage.setItem("ultimate-theme", newTheme);
-        } catch (error) {
-            console.warn("Could not save theme.");
-        }
+            menuToggle.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
 
-    });
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Cerrar menú" : "Abrir menú"
+            );
+        });
 
+        // CERRAR AL SELECCIONAR UNA SECCIÓN
 
-    // =================================
-    // 2. MOBILE NAVIGATION
-    // =================================
+        navLinks.querySelectorAll("a").forEach(link => {
 
-    function closeMenu() {
+            link.addEventListener("click", () => {
 
-        navLinks.classList.remove("open");
+                navLinks.classList.remove("active");
 
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation menu");
+                menuToggle.textContent = "☰";
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+                menuToggle.setAttribute("aria-label", "Abrir menú");
+            });
+        });
+
+        // CERRAR CON ESCAPE
+
+        document.addEventListener("keydown", event => {
+
+            if (event.key === "Escape") {
+
+                navLinks.classList.remove("active");
+
+                menuToggle.textContent = "☰";
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+                menuToggle.setAttribute("aria-label", "Abrir menú");
+            }
+        });
     }
 
-    menuToggle.addEventListener("click", () => {
 
-        const isOpen = navLinks.classList.toggle("open");
+    // =====================================
+    // SCROLL PROGRESS
+    // =====================================
 
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
+    function updateScrollProgress() {
 
-        menuToggle.setAttribute(
-            "aria-label",
-            isOpen ? "Close navigation menu" : "Open navigation menu"
-        );
+        if (!scrollProgress) return;
 
-    });
+        const scrollTop =
+            window.scrollY;
 
-    navLinks.querySelectorAll("a").forEach(link => {
+        const documentHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
 
-        link.addEventListener("click", closeMenu);
-
-    });
-
-    document.addEventListener("keydown", event => {
-
-        if (event.key === "Escape") {
-            closeMenu();
-        }
-
-    });
-
-    document.addEventListener("click", event => {
-
-        if (
-            navLinks.classList.contains("open") &&
-            !navLinks.contains(event.target) &&
-            !menuToggle.contains(event.target)
-        ) {
-            closeMenu();
-        }
-
-    });
-
-
-    // =================================
-    // 3. SCROLL SYSTEM
-    // =================================
-
-    let scrollTicking = false;
-
-    function updateScroll() {
-
-        const scrollTop = window.scrollY;
-
-        const scrollHeight =
-            document.documentElement.scrollHeight -
-            window.innerHeight;
-
-        const progress = scrollHeight > 0
-            ? (scrollTop / scrollHeight) * 100
-            : 0;
+        const progress =
+            documentHeight > 0
+                ? (scrollTop / documentHeight) * 100
+                : 0;
 
         scrollProgress.style.width = `${progress}%`;
+    }
 
-        if (scrollTop > 400) {
+
+    // =====================================
+    // BACK TO TOP
+    // =====================================
+
+    function updateBackToTop() {
+
+        if (!backToTop) return;
+
+        if (window.scrollY > 400) {
+
             backToTop.classList.add("visible");
+
         } else {
+
             backToTop.classList.remove("visible");
         }
-
-        scrollTicking = false;
     }
+
+    if (backToTop) {
+
+        backToTop.addEventListener("click", () => {
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+    }
+
+
+    // =====================================
+    // SCROLL EVENTS
+    // =====================================
 
     window.addEventListener("scroll", () => {
 
-        if (!scrollTicking) {
+        updateScrollProgress();
 
-            window.requestAnimationFrame(updateScroll);
-
-            scrollTicking = true;
-        }
+        updateBackToTop();
 
     }, { passive: true });
 
-    updateScroll();
+    updateScrollProgress();
+
+    updateBackToTop();
 
 
-    // =================================
-    // 4. BACK TO TOP
-    // =================================
+    // =====================================
+    // REVEAL ANIMATIONS
+    // =====================================
 
-    backToTop.addEventListener("click", () => {
+    const revealElements =
+        document.querySelectorAll(".reveal");
 
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
+    if ("IntersectionObserver" in window) {
 
-    });
-
-
-    // =================================
-    // 5. SCROLL REVEAL ANIMATIONS
-    // =================================
-
-    const revealElements = document.querySelectorAll(".reveal");
-
-    const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if ("IntersectionObserver" in window && !reducedMotion) {
-
-        const revealObserver = new IntersectionObserver(
+        const observer = new IntersectionObserver(
             (entries, observer) => {
 
                 entries.forEach(entry => {
 
                     if (entry.isIntersecting) {
 
-                        entry.target.classList.add("visible");
+                        entry.target.classList.add("active");
 
                         observer.unobserve(entry.target);
-
                     }
-
                 });
 
             },
             {
-                threshold: 0.12,
-                rootMargin: "0px 0px -35px 0px"
+                threshold: 0.12
             }
         );
 
         revealElements.forEach(element => {
-            revealObserver.observe(element);
+
+            observer.observe(element);
         });
 
     } else {
 
         revealElements.forEach(element => {
-            element.classList.add("visible");
-        });
 
+            element.classList.add("active");
+        });
     }
 
 
-    // =================================
-    // 6. IMAGE ERROR HANDLING
-    // =================================
+    // =====================================
+    // IMAGE ERROR HANDLING
+    // =====================================
 
-    const projectImages = document.querySelectorAll(".project-image img");
-
-    projectImages.forEach(img => {
+    document.querySelectorAll("img").forEach(img => {
 
         img.addEventListener("error", () => {
 
-            img.parentElement.classList.add("image-missing");
+            img.style.display = "none";
 
         });
-
     });
 
 
-    // =================================
-    // 7. AUTOMATIC FOOTER YEAR
-    // =================================
+    // =====================================
+    // CURRENT YEAR
+    // =====================================
 
-    currentYear.textContent = new Date().getFullYear();
+    if (currentYear) {
 
-
-    // =================================
-    // 8. HERO ENTRANCE
-    // =================================
-
-    if (!reducedMotion) {
-
-        const hero = document.querySelector(".hero-content");
-
-        if (hero) {
-
-            requestAnimationFrame(() => {
-
-                hero.classList.add("visible");
-
-            });
-
-        }
-
-    } else {
-
-        document.querySelector(".hero-content")
-            ?.classList.add("visible");
-
+        currentYear.textContent =
+            new Date().getFullYear();
     }
 
 
-    // =================================
-    // 9. INITIALIZATION
-    // =================================
+    // =====================================
+    // CONSOLE MESSAGE
+    // =====================================
 
     console.log(
-        "%cULTIMATE LABS.",
-        "color: #7255e9; font-size: 24px; font-weight: 900;"
+        "%cULTIMATE LAB",
+        "color: #FF852E; font-size: 24px; font-weight: 900;"
     );
 
     console.log(
-        "%cIdeas into reality.",
-        "color: gray; font-size: 13px;"
+        "%cIdeas que se convierten en proyectos.",
+        "color: #999; font-size: 12px;"
     );
-
-    console.log("Website initialized successfully.");
 
 });

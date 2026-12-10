@@ -1,348 +1,393 @@
-
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Ultimate Labs</title>
+    <!-- SEO -->
+    <title>Ultimate Lab | Tecnología, software y proyectos digitales</title>
 
-    <meta name="description" content="Ultimate Labs is an independent technology studio creating software, applications, games and digital experiences.">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Ultimate Lab es un laboratorio de proyectos tecnológicos y software. Descubre GameHub, iBag, My GYM y otros proyectos digitales.">
 
+    <meta name="keywords" content="Ultimate Lab, software, tecnología, desarrollo, proyectos, GameHub, iBag, My GYM">
+
+    <meta name="author" content="Ultimate Lab">
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://ultimate-lab.github.io/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ultimate Lab | Proyectos tecnológicos">
+    <meta property="og:description" content="Explora nuestros proyectos, aplicaciones y herramientas digitales.">
+    <meta property="og:url" content="https://ultimate-lab.github.io/">
+    <meta property="og:site_name" content="Ultimate Lab">
+    <meta property="og:locale" content="es_ES">
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Ultimate Lab">
+    <meta name="twitter:description" content="Tecnología, software y proyectos digitales.">
+
+    <!-- Estilos -->
     <link rel="stylesheet" href="styles.css">
 
+    <!-- Scripts -->
     <script src="script.js" defer></script>
+
+    <!-- Datos estructurados -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Ultimate Lab",
+        "url": "https://ultimate-lab.github.io/",
+        "description": "Laboratorio de proyectos tecnológicos, aplicaciones y software.",
+        "sameAs": [
+            "https://github.com/ultimate-lab"
+        ]
+    }
+    </script>
+
 </head>
 
 <body>
 
     <!-- SCROLL PROGRESS -->
-    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="scroll-progress" id="scroll-progress"></div>
 
     <!-- HEADER -->
-    <header id="header">
-        <div class="container">
-            <nav>
+    <header class="header">
+        <div class="container header-content">
 
-                <a href="#home" class="logo">
-                    ULTIMATE<span> LABS.</span>
-                </a>
+            <a href="index.html" class="logo">
+                ULTIMATE<span>LAB</span>
+            </a>
 
-                <div class="nav-links" id="navLinks">
-                    <a href="#home">Home</a>
-                    <a href="#projects">Projects</a>
-                    <a href="#about">About</a>
-                    <a href="#contact" class="contact-button">Contact us</a>
-                </div>
-
-                <div class="nav-actions">
-
-                    <button class="theme-toggle" id="themeToggle"
-                            aria-label="Toggle dark mode">
-                        <span id="themeIcon">☾</span>
-                    </button>
-
-                    <button class="menu-toggle" id="menuToggle"
-                            aria-label="Open navigation menu"
-                            aria-expanded="false">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </button>
-
-                </div>
-
+            <nav class="nav-links" id="nav-links">
+                <a href="#home">Inicio</a>
+                <a href="#projects">Proyectos</a>
+                <a href="#about">Nosotros</a>
+                <a href="#contact">Contacto</a>
             </nav>
+
+            <div class="nav-actions">
+
+                <button
+                    class="theme-toggle"
+                    id="theme-toggle"
+                    aria-label="Cambiar tema"
+                    title="Cambiar tema">
+                    ◐
+                </button>
+
+                <button
+                    class="menu-toggle"
+                    id="menu-toggle"
+                    aria-label="Abrir menú"
+                    aria-expanded="false">
+                    ☰
+                </button>
+
+            </div>
         </div>
     </header>
 
+    <!-- HERO -->
     <main>
 
-        <!-- HERO -->
         <section class="hero" id="home">
-            <div class="container">
+            <div class="container hero-content reveal">
 
-                <div class="hero-content reveal">
+                <span class="hero-label">
+                    INDEPENDENT SOFTWARE STUDIO
+                </span>
 
-                    <span class="tag">
-                        <span class="status-dot"></span>
-                        AN INDEPENDENT TECHNOLOGY STUDIO
-                    </span>
+                <h1>
+                    Ideas que se convierten en
+                    <span>proyectos.</span>
+                </h1>
 
-                    <h1>
-                        When ideas appear,
-                        <span>we make them real.</span>
-                    </h1>
+                <p>
+                    Somos Ultimate Lab. Diseñamos y desarrollamos
+                    aplicaciones, herramientas y experiencias digitales.
+                    Transformamos ideas en productos reales.
+                </p>
 
-                    <p>
-                        We create applications, games and other
-                        digital experiences through technology,
-                        creativity and lots of code.
-                    </p>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn btn-primary">
+                        Explorar proyectos →
+                    </a>
 
-                    <div class="hero-buttons">
+                    <a href="#about" class="btn btn-secondary">
+                        Conócenos
+                    </a>
+                </div>
 
-                        <a href="#projects" class="primary-button">
-                            Explore our work <span>→</span>
-                        </a>
-
-                        <a href="#about" class="secondary-button">
-                            About us
-                        </a>
-
-                    </div>
-
-                    <div class="hero-bottom">
-                        <span>CREATIVITY × TECHNOLOGY × INNOVATION</span>
-                        <span>SCROLL TO EXPLORE ↓</span>
-                    </div>
-
+                <div class="hero-decoration">
+                    <span>ULTIMATE LAB</span>
+                    <span>EST. 2025</span>
                 </div>
 
             </div>
         </section>
 
         <!-- PROJECTS -->
+        <section class="projects section" id="projects">
+            <div class="container">
 
-<section id="projects">
-    <div class="container">
-
-        <div class="section-heading reveal">
-
-            <span class="section-label">WHAT WE CREATE</span>
-
-            <h2 class="section-title">
-                Our projects.
-            </h2>
-
-            <p class="section-description">
-                Through our work, we learn and grow as a studio,
-                creating products and experiences that bring ideas
-                to life.
-            </p>
-
-        </div>
-
-        <div class="project-grid">
-
-            <!-- MY GYM -->
-            <article class="project-card reveal">
-
-                <div class="project-image">
-                    <img
-                        src="images/mygym.png"
-                        alt="My GYM application preview"
-                        loading="lazy"
-                    >
-                    <span class="image-label">01 / MOBILE</span>
-                </div>
-
-                <div class="project-content">
-
-                    <div class="project-top">
-                        <h3>My GYM</h3>
-
-                        <a
-                            href="https://github.com/mastergatito23/my-gym"
-                            class="project-arrow"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="View My GYM on GitHub"
-                            title="View on GitHub"
-                        >↗</a>
-                    </div>
-
+                <div class="section-heading reveal">
+                    <span class="section-label">NUESTRO TRABAJO</span>
+                    <h2>Proyectos destacados<span>.</span></h2>
                     <p>
-                        A mobile application that helps users
-                        manage their workouts, routines,
-                        reminders and progress.
+                        Estas son algunas de las aplicaciones y herramientas
+                        que estamos desarrollando.
                     </p>
-
-                    <span class="project-type">
-                        Mobile Application
-                    </span>
-
                 </div>
 
-            </article>
+                <div class="project-grid">
 
-            <!-- GAMEHUB -->
-            <article class="project-card reveal">
+                    <!-- MY GYM -->
+                    <article class="project-card reveal">
 
-                <div class="project-image">
-                    <img
-                        src="images/gamehub.png"
-                        alt="GameHub desktop application preview"
-                        loading="lazy"
-                    >
-                    <span class="image-label">02 / DESKTOP</span>
+                        <a href="projects/mygym/" class="project-image">
+                            <img
+                                src="images/mygym.png"
+                                alt="My GYM"
+                                loading="lazy">
+
+                            <span class="project-number">01 / MOBILE</span>
+                        </a>
+
+                        <div class="project-content">
+
+                            <div class="project-info">
+                                <span class="project-category">
+                                    FITNESS / PRODUCTIVITY
+                                </span>
+
+                                <h3>My GYM</h3>
+
+                                <p>
+                                    Organiza tus rutinas de entrenamiento,
+                                    sigue tus ejercicios y mantén todo
+                                    tu entrenamiento bajo control.
+                                </p>
+                            </div>
+
+                            <div class="project-links">
+                                <a
+                                    href="projects/mygym/"
+                                    class="project-arrow"
+                                    aria-label="Ver proyecto My GYM">
+                                    ↗
+                                </a>
+
+                                <a
+                                    href="https://github.com/ultimate-lab/my-gym"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="project-github">
+                                    GitHub
+                                </a>
+                            </div>
+
+                        </div>
+                    </article>
+
+                    <!-- GAMEHUB -->
+                    <article class="project-card reveal">
+
+                        <a href="projects/gamehub/" class="project-image">
+                            <img
+                                src="images/gamehub.png"
+                                alt="GameHub"
+                                loading="lazy">
+
+                            <span class="project-number">02 / DESKTOP</span>
+                        </a>
+
+                        <div class="project-content">
+
+                            <div class="project-info">
+                                <span class="project-category">
+                                    GAMING / DESKTOP
+                                </span>
+
+                                <h3>GameHub</h3>
+
+                                <p>
+                                    Tu biblioteca de videojuegos en un solo
+                                    lugar. Organiza, personaliza y ejecuta
+                                    tus juegos desde una única aplicación.
+                                </p>
+                            </div>
+
+                            <div class="project-links">
+                                <a
+                                    href="projects/gamehub/"
+                                    class="project-arrow"
+                                    aria-label="Ver proyecto GameHub">
+                                    ↗
+                                </a>
+                            </div>
+
+                        </div>
+                    </article>
+
+                    <!-- IBAG -->
+                    <article class="project-card reveal">
+
+                        <a href="projects/ibag/" class="project-image">
+                            <img
+                                src="images/ibag.png"
+                                alt="iBag"
+                                loading="lazy">
+
+                            <span class="project-number">03 / MOBILE</span>
+                        </a>
+
+                        <div class="project-content">
+
+                            <div class="project-info">
+                                <span class="project-category">
+                                    EDUCATION / PRODUCTIVITY
+                                </span>
+
+                                <h3>iBag</h3>
+
+                                <p>
+                                    Organiza tus asignaturas, materiales
+                                    y tareas escolares. Todo lo que necesitas
+                                    para preparar tu mochila.
+                                </p>
+                            </div>
+
+                            <div class="project-links">
+                                <a
+                                    href="projects/ibag/"
+                                    class="project-arrow"
+                                    aria-label="Ver proyecto iBag">
+                                    ↗
+                                </a>
+                            </div>
+
+                        </div>
+                    </article>
+
                 </div>
-
-                <div class="project-content">
-
-                    <div class="project-top">
-                        <h3>GameHub</h3>
-                    </div>
-
-                    <p>
-                        A desktop application designed to
-                        organize, categorize and launch
-                        your personal game library.
-                    </p>
-
-                    <span class="project-type">
-                        Desktop Application
-                    </span>
-
-                </div>
-
-            </article>
-
-            <!-- IBAG -->
-            <article class="project-card reveal">
-
-                <div class="project-image">
-                    <img
-                        src="images/ibag.png"
-                        alt="iBag application preview"
-                        loading="lazy"
-                    >
-                    <span class="image-label">03 / DESKTOP</span>
-                </div>
-
-                <div class="project-content">
-
-                    <div class="project-top">
-                        <h3>iBag</h3>
-                    </div>
-
-                    <p>
-                        A smart school planner that helps
-                        students organize their subjects,
-                        materials and everyday tasks.
-                    </p>
-
-                    <span class="project-type">
-                        Desktop Application
-                    </span>
-
-                </div>
-
-            </article>
-
-        </div>
-
-    </div>
-</section>
-
+            </div>
+        </section>
 
         <!-- ABOUT -->
-        <section id="about">
-            <div class="container about-grid">
+        <section class="about section" id="about">
+            <div class="container">
 
-                <div class="about-visual reveal">
+                <div class="about-content reveal">
 
-                    <div class="about-orbit orbit-one"></div>
-                    <div class="about-orbit orbit-two"></div>
+                    <div class="about-text">
+                        <span class="section-label">SOBRE NOSOTROS</span>
 
-                    <div class="about-symbol">
-                        U<span>.</span>
+                        <h2>
+                            Tecnología con
+                            <span>creatividad.</span>
+                        </h2>
+
+                        <p>
+                            Ultimate Lab es un espacio dedicado a imaginar,
+                            diseñar y desarrollar proyectos digitales.
+                        </p>
+
+                        <p>
+                            Nuestro objetivo es convertir ideas en
+                            aplicaciones y herramientas útiles, combinando
+                            creatividad, tecnología y programación.
+                        </p>
+
+                        <a
+                            href="https://github.com/ultimate-lab"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="btn btn-primary">
+                            Visitar GitHub →
+                        </a>
                     </div>
 
-                    <span class="visual-caption">
-                        IDEAS BECOME REAL.
-                    </span>
+                    <div class="about-decoration">
+                        <div class="about-orbit orbit-one"></div>
+                        <div class="about-orbit orbit-two"></div>
+                        <div class="about-core">
+                            <span>UL</span>
+                        </div>
+                    </div>
 
                 </div>
-
-                <div class="about-text reveal">
-
-                    <span class="section-label">
-                        ABOUT ULTIMATE LABS
-                    </span>
-
-                    <h2 class="section-title">
-                        More than just code.
-                    </h2>
-
-                    <p>
-                        Ultimate Labs is an independent technology
-                        studio focused on transforming ideas into
-                        digital solutions, applications and software.
-                    </p>
-
-                    <p>
-                        We believe that great ideas deserve to become
-                        reality. Through experimentation, creativity
-                        and technology, we build things that make
-                        a difference.
-                    </p>
-
-                    <a href="#contact" class="text-link">
-                        Let's build something together →
-                    </a>
-
-                </div>
-
             </div>
         </section>
 
         <!-- CONTACT -->
-        <section id="contact">
+        <section class="contact section" id="contact">
+            <div class="container">
 
-            <div class="container contact-content reveal">
+                <div class="contact-content reveal">
 
-                <span class="section-label">
-                    LET'S CONNECT
-                </span>
+                    <span class="section-label">CONTACTO</span>
 
-                <h2 class="section-title">
-                    Have an idea?
-                    <span>Let's make it happen.</span>
-                </h2>
+                    <h2>
+                        ¿Tienes alguna
+                        <span>idea?</span>
+                    </h2>
 
-                <p class="section-description">
-                    Every great project starts somewhere.
-                    Let's create something meaningful.
-                </p>
+                    <p>
+                        Puedes encontrar nuestros proyectos y seguir
+                        nuestro trabajo en GitHub.
+                    </p>
 
-                <a href="mailto:graciapalaciosenzo@gmail.com"
-                   class="primary-button">
-                    Get in touch <span>→</span>
-                </a>
+                    <a
+                        href="https://github.com/ultimate-lab"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn btn-primary">
+                        Contactar en GitHub →
+                    </a>
 
+                </div>
             </div>
-
         </section>
 
     </main>
 
     <!-- FOOTER -->
-    <footer>
-
+    <footer class="footer">
         <div class="container footer-content">
 
-            <a href="#home" class="footer-logo">
-                ULTIMATE<span> LABS.</span>
+            <a href="index.html" class="logo">
+                ULTIMATE<span>LAB</span>
             </a>
 
-            <span class="copyright">
-                © <span id="currentYear">2026</span>
-                Ultimate Labs. All rights reserved.
-            </span>
+            <p>
+                © <span id="current-year"></span> Ultimate Lab.
+                Todos los derechos reservados.
+            </p>
 
-            <a href="#home" class="back-home">
-                Back to top ↑
-            </a>
+            <div class="footer-links">
+                <a
+                    href="https://github.com/ultimate-lab"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    GitHub
+                </a>
+            </div>
 
         </div>
-
     </footer>
 
     <!-- BACK TO TOP -->
-    <button id="backToTop" class="back-to-top"
-            aria-label="Back to top">
+    <button
+        class="back-to-top"
+        id="back-to-top"
+        aria-label="Volver arriba">
         ↑
     </button>
 

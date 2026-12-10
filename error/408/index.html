@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Error 408. La solicitud ha tardado demasiado en responder.">
+    <meta name="author" content="Ultimate Lab">
+    <meta name="theme-color" content="#111116">
+    <meta name="robots" content="noindex, follow">
+
+    <title>408 | Tiempo de espera agotado - Ultimate Lab</title>
+
+    <link rel="stylesheet" href="../../styles.css">
+    <script src="../../script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    <header class="header">
+        <div class="container header-content">
+
+            <a href="../../index.html" class="logo">
+                ULTIMATE<span>LAB</span>
+            </a>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="../../index.html#home">Inicio</a>
+                <a href="../../index.html#projects">Proyectos</a>
+                <a href="../../index.html#about">Nosotros</a>
+                <a href="../../index.html#contact">Contacto</a>
+            </nav>
+
+            <div class="nav-actions">
+
+                <button
+                    class="theme-toggle"
+                    id="theme-toggle"
+                    aria-label="Cambiar tema"
+                    title="Cambiar tema">
+                    ◐
+                </button>
+
+                <button
+                    class="menu-toggle"
+                    id="menu-toggle"
+                    aria-label="Abrir menú"
+                    aria-expanded="false">
+                    ☰
+                </button>
+
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="container hero-content reveal">
+
+                <span class="hero-label">
+                    ERROR 408
+                </span>
+
+                <h1>
+                    La conexión ha
+                    <span>tardado demasiado.</span>
+                </h1>
+
+                <p>
+                    Parece que la solicitud ha superado el tiempo
+                    de espera permitido. Puede que tu conexión sea
+                    inestable o que el servidor esté tardando en responder.
+                    Inténtalo de nuevo.
+                </p>
+
+                <div class="hero-actions">
+
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        id="retry-button">
+                        Reintentar →
+                    </button>
+
+                    <a
+                        href="../../index.html"
+                        class="btn btn-secondary">
+                        Volver a Inicio
+                    </a>
+
+                </div>
+
+                <div class="hero-decoration">
+                    <span>ULTIMATE LAB</span>
+                    <span>REQUEST TIMEOUT</span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <a href="../../index.html" class="logo">
+                ULTIMATE<span>LAB</span>
+            </a>
+
+            <p>
+                © <span id="current-year"></span> Ultimate Lab.
+                Todos los derechos reservados.
+            </p>
+
+            <a
+                href="https://github.com/ultimate-lab"
+                target="_blank"
+                rel="noopener noreferrer">
+                GitHub ↗
+            </a>
+
+        </div>
+
+    </footer>
+
+    <button
+        class="back-to-top"
+        id="back-to-top"
+        aria-label="Volver arriba">
+        ↑
+    </button>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const retryButton = document.getElementById("retry-button");
+
+            if (retryButton) {
+                retryButton.addEventListener("click", () => {
+                    retryButton.disabled = true;
+                    retryButton.textContent = "Reintentando...";
+
+                    window.location.reload();
+                });
+            }
+
+            const year = document.getElementById("current-year");
+
+            if (year) {
+                year.textContent = new Date().getFullYear();
+            }
+
+        });
+    </script>
+
+</body>
+</html>
