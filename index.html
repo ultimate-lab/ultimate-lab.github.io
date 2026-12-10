@@ -1,171 +1,350 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css">
+
     <title>Ultimate Labs</title>
-    <meta name="description" content="Ultimate Labs is a small studio that creates software, games and other experiences.">
+
+    <meta name="description" content="Ultimate Labs is an independent technology studio creating software, applications, games and digital experiences.">
+    <meta name="theme-color" content="#ffffff">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <header>
+    <!-- SCROLL PROGRESS -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- HEADER -->
+    <header id="header">
         <div class="container">
             <nav>
-                <a href="#" class="logo">
+
+                <a href="#home" class="logo">
                     ULTIMATE<span> LABS.</span>
                 </a>
 
-                <div class="nav-links">
+                <div class="nav-links" id="navLinks">
                     <a href="#home">Home</a>
                     <a href="#projects">Projects</a>
                     <a href="#about">About</a>
                     <a href="#contact" class="contact-button">Contact us</a>
                 </div>
+
+                <div class="nav-actions">
+
+                    <button class="theme-toggle" id="themeToggle"
+                            aria-label="Toggle dark mode">
+                        <span id="themeIcon">☾</span>
+                    </button>
+
+                    <button class="menu-toggle" id="menuToggle"
+                            aria-label="Open navigation menu"
+                            aria-expanded="false">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+
+                </div>
+
             </nav>
         </div>
     </header>
 
     <main>
 
+        <!-- HERO -->
         <section class="hero" id="home">
             <div class="container">
 
-                <span class="tag">A SMALL STUDIO</span>
+                <div class="hero-content reveal">
 
-                <h1>
-                    When ideas appear,
-                    <span>we make them real.</span>
-                </h1>
+                    <span class="tag">
+                        <span class="status-dot"></span>
+                        AN INDEPENDENT TECHNOLOGY STUDIO
+                    </span>
 
-                <p>
-                    We create applications, games and other
-                    experiences through technology, creativity
-                    and lots of code.
-                </p>
+                    <h1>
+                        When ideas appear,
+                        <span>we make them real.</span>
+                    </h1>
 
-                <a href="#projects" class="primary-button">
-                    Explore our work →
-                </a>
+                    <p>
+                        We create applications, games and other
+                        digital experiences through technology,
+                        creativity and lots of code.
+                    </p>
 
-                <a href="#about" class="secondary-button">
-                    About us
-                </a>
+                    <div class="hero-buttons">
 
-            </div>
-        </section>
-        <section id="projects">
-            <div class="container">
+                        <a href="#projects" class="primary-button">
+                            Explore our work <span>→</span>
+                        </a>
 
-                <span class="section-label">WHAT WE CREATE</span>
+                        <a href="#about" class="secondary-button">
+                            About us
+                        </a>
 
-                <h2 class="section-title">Our projects.</h2>
+                    </div>
 
-                <p class="section-description">
-                    Through our work, we learn and grow as a studio, making lots of projects. Here are some of our favorites.
-                </p>
+                    <div class="hero-bottom">
+                        <span>CREATIVITY × TECHNOLOGY × INNOVATION</span>
+                        <span>SCROLL TO EXPLORE ↓</span>
+                    </div>
 
-                <div class="project-grid">
-
-                    <article class="project-card">
-                        <div class="project-image">◈</div>
-                        <div class="project-content">
-                            <h3>My GYM</h3>
-                            <p>
-                                A mobile application that helps users track their workouts, reminders and progress.
-                            </p>
-                            <span class="project-type">Mobile Application</span>
-                        </div>
-                    </article>
-<!-- VOY POR AQUI-->
-<!--DEBERIA PONER FOTOS QUIZAS-->
-
-                    <article class="project-card">
-                        <div class="project-image">◈</div>
-                        <div class="project-content">
-                            <h3>title</h3>
-                            <p>
-                                desc
-                            </p>
-                            <span class="project-type">type</span>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-image">◈</div>
-                        <div class="project-content">
-                            <h3>title</h3>
-                            <p>
-                                desc
-                            </p>
-                            <span class="project-type">type</span>
-                        </div>
-                    </article>
                 </div>
+
             </div>
         </section>
 
+        <!-- PROJECTS -->
+
+<section id="projects">
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <span class="section-label">WHAT WE CREATE</span>
+
+            <h2 class="section-title">
+                Our projects.
+            </h2>
+
+            <p class="section-description">
+                Through our work, we learn and grow as a studio,
+                creating products and experiences that bring ideas
+                to life.
+            </p>
+
+        </div>
+
+        <div class="project-grid">
+
+            <!-- MY GYM -->
+            <article class="project-card reveal">
+
+                <div class="project-image">
+                    <img
+                        src="images/mygym.png"
+                        alt="My GYM application preview"
+                        loading="lazy"
+                    >
+                    <span class="image-label">01 / MOBILE</span>
+                </div>
+
+                <div class="project-content">
+
+                    <div class="project-top">
+                        <h3>My GYM</h3>
+
+                        <a
+                            href="https://github.com/mastergatito23/my-gym"
+                            class="project-arrow"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="View My GYM on GitHub"
+                            title="View on GitHub"
+                        >↗</a>
+                    </div>
+
+                    <p>
+                        A mobile application that helps users
+                        manage their workouts, routines,
+                        reminders and progress.
+                    </p>
+
+                    <span class="project-type">
+                        Mobile Application
+                    </span>
+
+                </div>
+
+            </article>
+
+            <!-- GAMEHUB -->
+            <article class="project-card reveal">
+
+                <div class="project-image">
+                    <img
+                        src="images/gamehub.png"
+                        alt="GameHub desktop application preview"
+                        loading="lazy"
+                    >
+                    <span class="image-label">02 / DESKTOP</span>
+                </div>
+
+                <div class="project-content">
+
+                    <div class="project-top">
+                        <h3>GameHub</h3>
+                    </div>
+
+                    <p>
+                        A desktop application designed to
+                        organize, categorize and launch
+                        your personal game library.
+                    </p>
+
+                    <span class="project-type">
+                        Desktop Application
+                    </span>
+
+                </div>
+
+            </article>
+
+            <!-- IBAG -->
+            <article class="project-card reveal">
+
+                <div class="project-image">
+                    <img
+                        src="images/ibag.png"
+                        alt="iBag application preview"
+                        loading="lazy"
+                    >
+                    <span class="image-label">03 / DESKTOP</span>
+                </div>
+
+                <div class="project-content">
+
+                    <div class="project-top">
+                        <h3>iBag</h3>
+                    </div>
+
+                    <p>
+                        A smart school planner that helps
+                        students organize their subjects,
+                        materials and everyday tasks.
+                    </p>
+
+                    <span class="project-type">
+                        Desktop Application
+                    </span>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+</section>
+
+
+        <!-- ABOUT -->
         <section id="about">
             <div class="container about-grid">
 
-                <div class="about-visual">
-                    ✳
+                <div class="about-visual reveal">
+
+                    <div class="about-orbit orbit-one"></div>
+                    <div class="about-orbit orbit-two"></div>
+
+                    <div class="about-symbol">
+                        U<span>.</span>
+                    </div>
+
+                    <span class="visual-caption">
+                        IDEAS BECOME REAL.
+                    </span>
+
                 </div>
 
-                <div class="about-text">
-                    <span class="section-label">ABOUT ULTIMATE LABS</span>
+                <div class="about-text reveal">
+
+                    <span class="section-label">
+                        ABOUT ULTIMATE LABS
+                    </span>
 
                     <h2 class="section-title">
                         More than just code.
                     </h2>
 
                     <p>
-                        Ultimate Labs is an specialized
-                        technology studio focused on transforming
-                        ideas into digital solutions & software.
+                        Ultimate Labs is an independent technology
+                        studio focused on transforming ideas into
+                        digital solutions, applications and software.
                     </p>
 
                     <p>
-                        Developers, designers and amazing creators make possible
-                        innovation and building things that
-                        make a difference.
+                        We believe that great ideas deserve to become
+                        reality. Through experimentation, creativity
+                        and technology, we build things that make
+                        a difference.
                     </p>
+
+                    <a href="#contact" class="text-link">
+                        Let's build something together →
+                    </a>
+
                 </div>
 
             </div>
         </section>
 
+        <!-- CONTACT -->
         <section id="contact">
-            <div class="container">
 
-                <span class="section-label">LET'S CONNECT</span>
+            <div class="container contact-content reveal">
+
+                <span class="section-label">
+                    LET'S CONNECT
+                </span>
 
                 <h2 class="section-title">
                     Have an idea?
+                    <span>Let's make it happen.</span>
                 </h2>
 
                 <p class="section-description">
                     Every great project starts somewhere.
-                    Let's make something big.
+                    Let's create something meaningful.
                 </p>
 
                 <a href="mailto:graciapalaciosenzo@gmail.com"
                    class="primary-button">
-                    Get in touch →
+                    Get in touch <span>→</span>
                 </a>
 
             </div>
+
         </section>
 
     </main>
 
+    <!-- FOOTER -->
     <footer>
+
         <div class="container footer-content">
-            <span>© 2026 Ultimate Labs. All rights reserved.</span>
-            <span>Made with ❤️.</span>
+
+            <a href="#home" class="footer-logo">
+                ULTIMATE<span> LABS.</span>
+            </a>
+
+            <span class="copyright">
+                © <span id="currentYear">2026</span>
+                Ultimate Labs. All rights reserved.
+            </span>
+
+            <a href="#home" class="back-home">
+                Back to top ↑
+            </a>
+
         </div>
+
     </footer>
+
+    <!-- BACK TO TOP -->
+    <button id="backToTop" class="back-to-top"
+            aria-label="Back to top">
+        ↑
+    </button>
 
 </body>
 </html>
