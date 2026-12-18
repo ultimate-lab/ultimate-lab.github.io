@@ -827,3 +827,92 @@ a:focus-visible {
         transform: none;
     }
 }
+
+
+/* =========================================
+   PROJECT PAGES
+========================================= */
+
+.project-page .project-hero {
+    padding: 100px 20px 85px;
+    text-align: center;
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            var(--accent-light),
+            transparent 70%
+        );
+}
+
+.project-page .project-label {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 850;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.project-page .project-hero h1 {
+    font-size: clamp(42px, 6vw, 65px);
+    line-height: 1.1;
+    letter-spacing: -3px;
+}
+
+.project-page .project-hero p {
+    max-width: 580px;
+    margin: 22px auto 30px;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.project-page .project-hero .btn {
+    margin-top: 5px;
+}
+
+.project-page .project-about {
+    padding: 85px 0 100px;
+}
+
+.project-page .project-about-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.project-page .project-about h2 {
+    font-size: clamp(30px, 4vw, 42px);
+    letter-spacing: -1.5px;
+    margin-bottom: 20px;
+}
+
+.project-page .project-about p {
+    max-width: 650px;
+    margin: auto;
+    color: var(--muted);
+}
+
+.project-page .project-about img {
+    display: block;
+    max-width: 650px !important;
+    width: 100%;
+    height: auto;
+    margin: 45px auto 0;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+@media (max-width: 650px) {
+    .project-page .project-hero {
+        padding: 75px 20px 60px;
+    }
+
+    .project-page .project-hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .project-page .project-about {
+        padding: 60px 0 75px;
+    }
+}

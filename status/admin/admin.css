@@ -1,100 +1,89 @@
 
+/* =========================================
+   ULTIMATE LAB - ADMIN PANEL
+   Shared theme integration
+========================================= */
+
+/* Status colors only */
 :root {
-    --orange: #FF852E;
-    --background: #111116;
-    --surface: #1B1B23;
-    --card: #20202A;
-    --border: rgba(255,255,255,.08);
-    --text: #F5F5F7;
-    --muted: #A0A0AA;
-    --green: #35C98A;
-    --yellow: #F2BB45;
-    --red: #F06464;
-    --blue: #66A8FF;
+    --admin-green: #35C98A;
+    --admin-yellow: #F2BB45;
+    --admin-red: #F06464;
+    --admin-blue: #66A8FF;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    background: var(--background);
-    color: var(--text);
-    font-family: Arial, Helvetica, sans-serif;
-    min-height: 100vh;
-}
+/* =========================================
+   GENERAL
+========================================= */
 
 [hidden] {
     display: none !important;
 }
 
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-.header {
-    min-height: 76px;
-    padding: 0 8%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--border);
-}
-
-.logo {
-    font-size: 21px;
-    font-weight: 900;
-    letter-spacing: -1px;
-}
-
-.logo span {
-    color: var(--orange);
-}
-
-.back-link {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.back-link:hover {
-    color: var(--orange);
-}
-
-.container {
+main.container {
     max-width: 1050px;
-    width: 90%;
-    margin: 65px auto 90px;
+    margin: 55px auto 80px;
 }
 
 .eyebrow {
-    color: var(--orange);
+    display: inline-block;
+    color: var(--accent);
     font-size: 11px;
-    font-weight: bold;
+    font-weight: 700;
     letter-spacing: 2px;
 }
 
-h1 {
+/* =========================================
+   ADMIN NAV BUTTON
+========================================= */
+
+.admin-nav-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    background: var(--accent);
+    color: #17120E;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: .2s ease;
+}
+
+.admin-nav-button:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   HEADINGS
+========================================= */
+
+main h1 {
     font-size: clamp(32px, 5vw, 48px);
     letter-spacing: -1.5px;
     margin: 12px 0;
 }
 
-h1 span {
-    color: var(--orange);
+main h1 span {
+    color: var(--accent);
 }
 
-h2 {
+main h2 {
     font-size: 23px;
     margin-top: 8px;
 }
 
-p {
+main p {
     color: var(--muted);
     line-height: 1.6;
 }
+
+/* =========================================
+   LOGIN
+========================================= */
 
 .login-section {
     max-width: 480px;
@@ -107,29 +96,35 @@ p {
     border: 1px solid var(--border);
     border-radius: 17px;
     padding: 30px;
+    box-shadow: var(--shadow);
 }
 
 .login-card > p {
     margin-bottom: 28px;
 }
 
-form {
+#login-form,
+.admin-form {
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
-label {
+#login-form label,
+.admin-form label {
     color: var(--muted);
     font-size: 13px;
     margin-top: 8px;
 }
 
-input,
-select,
-textarea {
+#login-form input,
+.admin-form input,
+.admin-form select,
+.admin-form textarea,
+.admin-service select,
+.incident-controls select {
     width: 100%;
-    background: var(--background);
+    background: var(--bg);
     color: var(--text);
     border: 1px solid var(--border);
     border-radius: 9px;
@@ -139,48 +134,82 @@ textarea {
     outline: none;
 }
 
-input:focus,
-select:focus,
-textarea:focus {
-    border-color: var(--orange);
+#login-form input:focus,
+.admin-form input:focus,
+.admin-form select:focus,
+.admin-form textarea:focus,
+.admin-service select:focus,
+.incident-controls select:focus {
+    border-color: var(--accent);
 }
 
-textarea {
+.admin-form textarea {
     resize: vertical;
 }
 
-button {
+.login-card button,
+.admin-form button {
+    margin-top: 12px;
+}
+
+.error-message {
+    color: var(--admin-red) !important;
+    font-size: 12px;
+    min-height: 18px;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+#login-form button,
+.admin-form button,
+.admin-service button {
     border: none;
     border-radius: 9px;
-    background: var(--orange);
+    background: var(--accent);
     color: #17120E;
     padding: 13px 17px;
     font-size: 13px;
-    font-weight: bold;
+    font-weight: 700;
     cursor: pointer;
-    transition: .2s;
+    transition: .2s ease;
 }
 
-button:hover {
-    filter: brightness(1.08);
+#login-form button:hover,
+.admin-form button:hover,
+.admin-service button:hover {
+    background: var(--accent-hover);
     transform: translateY(-1px);
 }
 
-button:disabled {
+#login-form button:disabled,
+.admin-form button:disabled,
+.admin-service button:disabled {
     opacity: .5;
     cursor: not-allowed;
     transform: none;
 }
 
-.login-card button {
-    margin-top: 12px;
+.secondary-button {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px 17px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
 }
 
-.error-message {
-    color: var(--red);
-    font-size: 12px;
-    min-height: 18px;
+.secondary-button:hover {
+    border-color: var(--accent);
 }
+
+/* =========================================
+   DASHBOARD
+========================================= */
 
 .dashboard-heading {
     display: flex;
@@ -194,11 +223,9 @@ button:disabled {
     font-size: 13px;
 }
 
-.secondary-button {
-    background: var(--card);
-    color: var(--text);
-    border: 1px solid var(--border);
-}
+/* =========================================
+   PANELS
+========================================= */
 
 .panel {
     margin-bottom: 22px;
@@ -208,8 +235,12 @@ button:disabled {
     margin-bottom: 25px;
 }
 
+/* =========================================
+   SERVICES
+========================================= */
+
 .admin-services,
-.admin-incidents {
+#admin-incidents {
     display: flex;
     flex-direction: column;
     gap: 13px;
@@ -233,6 +264,7 @@ button:disabled {
 .admin-service h3,
 .admin-incident h3 {
     font-size: 15px;
+    color: var(--text);
 }
 
 .admin-service p,
@@ -249,9 +281,9 @@ button:disabled {
     padding: 12px 16px;
 }
 
-.admin-form button {
-    margin-top: 12px;
-}
+/* =========================================
+   INCIDENTS
+========================================= */
 
 .admin-incident {
     display: flex;
@@ -282,18 +314,23 @@ button:disabled {
     min-width: 120px;
 }
 
+/* =========================================
+   NOTIFICATIONS
+========================================= */
+
 .notification {
     background: var(--card);
     border: 1px solid var(--border);
-    border-left: 3px solid var(--green);
+    border-left: 3px solid var(--admin-green);
     border-radius: 9px;
     padding: 15px;
     margin-bottom: 22px;
     font-size: 13px;
+    color: var(--text);
 }
 
 .notification.error {
-    border-left-color: var(--red);
+    border-left-color: var(--admin-red);
 }
 
 .muted {
@@ -301,28 +338,14 @@ button:disabled {
     font-size: 13px;
 }
 
-footer {
-    border-top: 1px solid var(--border);
-    padding: 30px 8%;
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    flex-wrap: wrap;
-}
-
-footer p {
-    font-size: 11px;
-}
+/* =========================================
+   RESPONSIVE
+========================================= */
 
 @media (max-width: 700px) {
-    .header {
-        padding: 20px 5%;
-        gap: 15px;
-        flex-wrap: wrap;
-    }
-
-    .container {
-        margin-top: 40px;
+    main.container {
+        margin-top: 35px;
+        margin-bottom: 55px;
     }
 
     .login-card,
@@ -348,7 +371,185 @@ footer p {
         flex-direction: column;
     }
 
-    footer {
+    .incident-controls {
+        flex-direction: column;
+    }
+
+    .incident-controls select,
+    .incident-controls button {
+        width: 100%;
+    }
+
+    .admin-nav-button {
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+}
+
+
+/* =========================================
+   ACTIVITY LOG
+========================================= */
+
+.activity-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.activity-heading .muted {
+    margin-top: 6px;
+}
+
+.activity-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.activity-filters > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.activity-filters label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.activity-filters input,
+.activity-filters select {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+}
+
+.activity-log {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.activity-entry {
+    display: flex;
+    align-items: stretch;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.activity-entry:last-child {
+    border-bottom: none;
+}
+
+.activity-marker {
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    margin-top: 7px;
+    border-radius: 50%;
+    background: var(--muted);
+}
+
+.activity-status {
+    --activity-color: #e8a23b;
+}
+
+.activity-created {
+    --activity-color: #4b9df5;
+}
+
+.activity-updated {
+    --activity-color: #9b83e8;
+}
+
+.activity-resolved {
+    --activity-color: #43b581;
+}
+
+.activity-reopened {
+    --activity-color: #e87955;
+}
+
+.activity-marker {
+    background: var(--activity-color, var(--muted));
+}
+
+.activity-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.activity-entry-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.activity-entry-header h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.activity-date {
+    flex-shrink: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.activity-badge {
+    display: inline-block;
+    margin-top: 9px;
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--activity-color) 13%, transparent);
+    color: var(--activity-color);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.activity-description {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.activity-service {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.activity-footer {
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media (max-width: 650px) {
+    .activity-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .activity-entry-header {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .activity-heading {
+        align-items: flex-start;
         flex-direction: column;
     }
 }

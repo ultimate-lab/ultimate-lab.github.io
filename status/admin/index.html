@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,40 +9,92 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#111116">
 
-    <title>Administración | Ultimate Lab Status</title>
+    <title>Administración | Ultimate Lab</title>
 
+    <!-- Estilos -->
+    <link rel="stylesheet" href="../../styles.css">
     <link rel="stylesheet" href="admin.css">
 
+    <!-- Supabase -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Scripts -->
+    <script src="../../script.js" defer></script>
     <script src="admin.js" defer></script>
 </head>
 
 <body>
 
+    <!-- HEADER -->
     <header class="header">
-        <a href="../../index.html" class="logo">
-            ULTIMATE<span>LAB</span>
-        </a>
+        <div class="container header-content">
 
-        <a href="../index.html" class="back-link">
-            ← Volver al estado público
-        </a>
+            <a href="../../index.html" class="logo">
+                ULTIMATE<span>LAB</span>
+            </a>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="../../index.html#home">Inicio</a>
+                <a href="../../index.html#projects">Proyectos</a>
+                <a href="../../index.html#about">Nosotros</a>
+                <a href="../../index.html#contact">Contacto</a>
+                <a href="/status/">Status</a>
+            </nav>
+
+            <div class="nav-actions">
+
+                <a href="/status/" class="admin-nav-button">
+                    Volver a Status
+                </a>
+
+                <button
+                    class="theme-toggle"
+                    id="theme-toggle"
+                    aria-label="Cambiar tema"
+                    title="Cambiar tema">
+                    ◐
+                </button>
+
+                <button
+                    class="menu-toggle"
+                    id="menu-toggle"
+                    aria-label="Abrir menú"
+                    aria-expanded="false">
+                    ☰
+                </button>
+
+            </div>
+
+        </div>
     </header>
 
+
+    <!-- MAIN -->
     <main class="container">
 
         <!-- LOGIN -->
-
         <section id="login-section" class="login-section">
+
             <div class="login-card">
-                <span class="eyebrow">ULTIMATE LAB · PRIVATE AREA</span>
 
-                <h1>Panel de <span>administración.</span></h1>
+                <span class="eyebrow">
+                    ULTIMATE LAB · PRIVATE AREA
+                </span>
 
-                <p>Inicia sesión para gestionar el estado de los servicios.</p>
+                <h1>
+                    Panel de <span>administración.</span>
+                </h1>
+
+                <p>
+                    Inicia sesión para gestionar el estado de los servicios.
+                </p>
 
                 <form id="login-form">
-                    <label for="email">Correo electrónico</label>
+
+                    <label for="email">
+                        Correo electrónico
+                    </label>
+
                     <input
                         type="email"
                         id="email"
@@ -50,7 +103,10 @@
                         required
                     >
 
-                    <label for="password">Contraseña</label>
+                    <label for="password">
+                        Contraseña
+                    </label>
+
                     <input
                         type="password"
                         id="password"
@@ -63,62 +119,122 @@
                         Iniciar sesión
                     </button>
 
-                    <p id="login-error" class="error-message"></p>
+                    <p
+                        id="login-error"
+                        class="error-message"
+                        role="alert">
+                    </p>
+
                 </form>
+
             </div>
+
         </section>
 
-        <!-- DASHBOARD -->
 
+        <!-- DASHBOARD -->
         <section id="dashboard-section" hidden>
 
+            <!-- DASHBOARD HEADER -->
             <div class="dashboard-heading">
+
                 <div>
-                    <span class="eyebrow">CONTROL CENTER</span>
-                    <h1>Administración.</h1>
+                    <span class="eyebrow">
+                        CONTROL CENTER
+                    </span>
+
+                    <h1>
+                        Administración.
+                    </h1>
+
                     <p id="admin-email"></p>
                 </div>
 
-                <button id="logout-button" class="secondary-button">
+                <button
+                    id="logout-button"
+                    class="secondary-button">
                     Cerrar sesión
                 </button>
+
             </div>
 
-            <div id="notification" class="notification" hidden></div>
+
+            <!-- NOTIFICATIONS -->
+            <div
+                id="notification"
+                class="notification"
+                role="status"
+                aria-live="polite"
+                hidden>
+            </div>
+
 
             <!-- SERVICES -->
-
             <section class="panel">
+
                 <div class="panel-heading">
+
                     <div>
-                        <span class="eyebrow">SERVICE MANAGEMENT</span>
-                        <h2>Estados de servicios</h2>
+                        <span class="eyebrow">
+                            SERVICE MANAGEMENT
+                        </span>
+
+                        <h2>
+                            Estados de servicios
+                        </h2>
                     </div>
+
                 </div>
 
-                <div id="admin-services" class="admin-services">
-                    <p class="muted">Cargando servicios...</p>
+                <div
+                    id="admin-services"
+                    class="admin-services">
+
+                    <p class="muted">
+                        Cargando servicios...
+                    </p>
+
                 </div>
+
             </section>
 
-            <!-- CREATE INCIDENT -->
 
+            <!-- CREATE INCIDENT -->
             <section class="panel">
+
                 <div class="panel-heading">
+
                     <div>
-                        <span class="eyebrow">INCIDENT MANAGEMENT</span>
-                        <h2>Crear incidencia</h2>
+                        <span class="eyebrow">
+                            INCIDENT MANAGEMENT
+                        </span>
+
+                        <h2>
+                            Crear incidencia
+                        </h2>
                     </div>
+
                 </div>
 
-                <form id="incident-form" class="admin-form">
+                <form
+                    id="incident-form"
+                    class="admin-form">
 
-                    <label for="incident-service">Servicio afectado</label>
+                    <label for="incident-service">
+                        Servicio afectado
+                    </label>
+
                     <select id="incident-service" required>
-                        <option value="">Selecciona un servicio</option>
+                        <option value="">
+                            Selecciona un servicio
+                        </option>
                     </select>
 
-                    <label for="incident-title">Título</label>
+
+                    <label for="incident-title">
+                        Título
+                    </label>
+
                     <input
                         type="text"
                         id="incident-title"
@@ -127,49 +243,233 @@
                         required
                     >
 
-                    <label for="incident-description">Descripción</label>
+
+                    <label for="incident-description">
+                        Descripción
+                    </label>
+
                     <textarea
                         id="incident-description"
                         rows="4"
                         maxlength="2000"
-                        placeholder="Describe brevemente el problema..."
-                    ></textarea>
+                        placeholder="Describe brevemente el problema...">
+                    </textarea>
 
-                    <label for="incident-status">Estado inicial</label>
+
+                    <label for="incident-status">
+                        Estado inicial
+                    </label>
+
                     <select id="incident-status" required>
-                        <option value="investigating">Investigando</option>
-                        <option value="identified">Problema identificado</option>
-                        <option value="monitoring">Supervisando</option>
+                        <option value="investigating">
+                            Investigando
+                        </option>
+
+                        <option value="identified">
+                            Problema identificado
+                        </option>
+
+                        <option value="monitoring">
+                            Supervisando
+                        </option>
                     </select>
+
 
                     <button type="submit">
                         Publicar incidencia
                     </button>
+
                 </form>
+
             </section>
 
-            <!-- INCIDENT HISTORY -->
 
+            <!-- INCIDENT HISTORY -->
             <section class="panel">
+
                 <div class="panel-heading">
+
                     <div>
-                        <span class="eyebrow">INCIDENT HISTORY</span>
-                        <h2>Gestionar incidencias</h2>
+                        <span class="eyebrow">
+                            INCIDENT HISTORY
+                        </span>
+
+                        <h2>
+                            Gestionar incidencias
+                        </h2>
                     </div>
+
                 </div>
 
                 <div id="admin-incidents">
-                    <p class="muted">Cargando incidencias...</p>
+                    <p class="muted">
+                        Cargando incidencias...
+                    </p>
                 </div>
+
+            </section>
+
+
+            <!-- ACTIVITY LOG -->
+            <section class="panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <span class="eyebrow">
+                            SYSTEM ACTIVITY
+                        </span>
+
+                        <h2>
+                            Activity Log
+                        </h2>
+
+                        <p class="muted">
+                            Historial de cambios y eventos de Ultimate Lab.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="refresh-activity"
+                        class="secondary-button">
+                        Actualizar
+                    </button>
+
+                </div>
+
+
+                <!-- ACTIVITY FILTERS -->
+                <div class="admin-form activity-filters">
+
+                    <div>
+                        <label for="activity-type">
+                            Tipo de evento
+                        </label>
+
+                        <select id="activity-type">
+
+                            <option value="all">
+                                Todos los eventos
+                            </option>
+
+                            <option value="status_change">
+                                Cambios de servicios
+                            </option>
+
+                            <option value="incident_created">
+                                Incidencias creadas
+                            </option>
+
+                            <option value="incident_updated">
+                                Incidencias actualizadas
+                            </option>
+
+                            <option value="incident_resolved">
+                                Incidencias resueltas
+                            </option>
+
+                            <option value="incident_reopened">
+                                Incidencias reabiertas
+                            </option>
+
+                        </select>
+                    </div>
+
+
+                    <div>
+                        <label for="activity-from">
+                            Desde
+                        </label>
+
+                        <input
+                            type="date"
+                            id="activity-from">
+                    </div>
+
+
+                    <div>
+                        <label for="activity-to">
+                            Hasta
+                        </label>
+
+                        <input
+                            type="date"
+                            id="activity-to">
+                    </div>
+
+                </div>
+
+
+                <!-- ACTIVITY COUNTER -->
+                <div
+                    class="activity-summary"
+                    aria-live="polite">
+
+                    <p
+                        id="activity-count"
+                        class="muted">
+                        Cargando actividad...
+                    </p>
+
+                </div>
+
+
+                <!-- ACTIVITY LIST -->
+                <div
+                    id="activity-list"
+                    class="activity-list"
+                    aria-live="polite">
+
+                    <p class="muted">
+                        Cargando historial...
+                    </p>
+
+                </div>
+
+                <p class="muted activity-footer">
+                    Se muestran los últimos 100 registros disponibles.
+                    El historial se actualiza automáticamente cada 60 segundos.
+                </p>
+
             </section>
 
         </section>
 
     </main>
 
-    <footer>
-        <span class="logo">ULTIMATE<span>LAB</span></span>
-        <p>Panel privado de administración · <span id="year"></span></p>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <a href="../../index.html" class="logo">
+                ULTIMATE<span>LAB</span>
+            </a>
+
+            <p>
+                © <span id="year"></span> Ultimate Lab.
+                Todos los derechos reservados.
+            </p>
+
+            <div class="footer-links">
+
+                <a href="/status/">
+                    Status
+                </a>
+
+                <a
+                    href="https://github.com/ultimate-lab"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    GitHub
+                </a>
+
+            </div>
+
+        </div>
+
     </footer>
 
 </body>

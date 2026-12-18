@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mi cuenta | Ultimate Lab</title>
+    <meta name="description" content="Gestiona tu Ultimate ID y tu cuenta de Ultimate Lab.">
+
+    <link rel="stylesheet" href="../styles.css">
+
+    <style>
+        .account-container {
+            min-height: 75vh;
+            padding: 70px 20px;
+        }
+
+        .account-content {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .account-header {
+            margin-bottom: 30px;
+        }
+
+        .account-header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .account-header p {
+            color: var(--muted);
+        }
+
+        .account-card {
+            padding: 28px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+
+        .account-card h2 {
+            font-size: 19px;
+            margin-bottom: 20px;
+        }
+
+        .account-info {
+            display: grid;
+            gap: 18px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .info-label {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .info-value {
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .account-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .account-message {
+            padding: 14px;
+            border-radius: 9px;
+            background: var(--surface);
+            color: var(--muted);
+        }
+
+        .account-message.error {
+            color: #e66b6b;
+        }
+
+        .admin-link {
+            display: none;
+        }
+
+        .admin-link.visible {
+            display: inline-flex;
+        }
+
+        @media (max-width: 600px) {
+            .account-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+            <a href="../index.html" class="logo">ULTIMATE<span>LAB</span></a>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="../index.html#home">Inicio</a>
+                <a href="../index.html#projects">Proyectos</a>
+                <a href="../index.html#about">Nosotros</a>
+                <a href="../index.html#contact">Contacto</a>
+                <a href="/status/">Status</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle"
+                    aria-label="Cambiar tema">◐</button>
+                <button class="menu-toggle" id="menu-toggle"
+                    aria-label="Abrir menú" aria-expanded="false">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="account-container">
+        <div class="account-content">
+
+            <div class="account-header">
+                <h1>Mi cuenta</h1>
+                <p>Gestiona tu Ultimate ID.</p>
+            </div>
+
+            <section class="account-card">
+                <h2>Información de la cuenta</h2>
+
+                <div id="account-message" class="account-message">
+                    Cargando información de tu cuenta...
+                </div>
+
+                <div class="account-info" id="account-info" hidden>
+                    <div class="info-item">
+                        <span class="info-label">Correo electrónico</span>
+                        <span class="info-value" id="account-email">—</span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Tipo de cuenta</span>
+                        <span class="info-value" id="account-role">—</span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Ultimate ID</span>
+                        <span class="info-value" id="account-id">—</span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Fecha de registro</span>
+                        <span class="info-value" id="account-created">—</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="account-card">
+                <h2>Acciones</h2>
+
+                <div class="account-actions">
+                    <a href="/admin/" class="btn btn-primary admin-link"
+                        id="admin-link">Admin Center</a>
+
+                    <button class="btn btn-secondary" id="logout-button"
+                        type="button">Cerrar sesión</button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <a href="../index.html" class="logo">ULTIMATE<span>LAB</span></a>
+
+            <p>© <span id="current-year"></span> Ultimate Lab. Todos los derechos reservados.</p>
+
+            <div class="footer-links">
+                <a href="/status/">Status</a>
+                <a href="https://github.com/ultimate-lab"
+                    target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../ultimate-id.js"></script>
+<script src="../script.js" defer></script>
+</body>
+</html>
