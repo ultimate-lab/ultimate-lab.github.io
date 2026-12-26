@@ -1,112 +1,40 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#111116">
     <title>Mi cuenta | Ultimate Lab</title>
     <meta name="description" content="Gestiona tu Ultimate ID y tu cuenta de Ultimate Lab.">
-
+    <link rel="canonical" href="https://ultimate-lab.github.io/account/">
     <link rel="stylesheet" href="../styles.css">
-
     <style>
-        .account-container {
-            min-height: 75vh;
-            padding: 70px 20px;
-        }
-
-        .account-content {
-            max-width: 850px;
-            margin: auto;
-        }
-
-        .account-header {
-            margin-bottom: 30px;
-        }
-
-        .account-header h1 {
-            font-size: 32px;
-            margin-bottom: 8px;
-        }
-
-        .account-header p {
-            color: var(--muted);
-        }
-
-        .account-card {
-            padding: 28px;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            margin-bottom: 20px;
-        }
-
-        .account-card h2 {
-            font-size: 19px;
-            margin-bottom: 20px;
-        }
-
-        .account-info {
-            display: grid;
-            gap: 18px;
-        }
-
-        .info-item {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
-
-        .info-label {
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        .info-value {
-            font-weight: 600;
-            overflow-wrap: anywhere;
-        }
-
-        .account-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .account-message {
-            padding: 14px;
-            border-radius: 9px;
-            background: var(--surface);
-            color: var(--muted);
-        }
-
-        .account-message.error {
-            color: #e66b6b;
-        }
-
-        .admin-link {
-            display: none;
-        }
-
-        .admin-link.visible {
-            display: inline-flex;
-        }
-
-        @media (max-width: 600px) {
-            .account-card {
-                padding: 20px;
-            }
-        }
+        .account-container { min-height: 75vh; padding: 70px 20px; }
+        .account-content { max-width: 850px; margin: auto; }
+        .account-header { margin-bottom: 30px; }
+        .account-header h1 { font-size: 34px; letter-spacing: -1px; margin: 8px 0; }
+        .account-header p { color: var(--muted); }
+        .account-card { padding: 28px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; margin-bottom: 20px; }
+        .account-card h2 { font-size: 19px; margin-bottom: 20px; }
+        .account-info { display: grid; gap: 18px; }
+        .info-item { display: flex; flex-direction: column; gap: 5px; }
+        .info-label { color: var(--muted); font-size: 13px; }
+        .info-value { font-weight: 650; overflow-wrap: anywhere; }
+        .account-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+        .account-message { padding: 14px; border-radius: 9px; background: var(--surface); color: var(--muted); }
+        .account-message.error { color: #e66b6b; }
+        .admin-link { display: none; }
+        .admin-link.visible { display: inline-flex; }
+        .account-actions button { border: 1px solid var(--border); cursor: pointer; }
+        @media (max-width: 600px) { .account-card { padding: 20px; } }
     </style>
 </head>
-
 <body>
 
     <header class="header">
         <div class="container header-content">
             <a href="../index.html" class="logo">ULTIMATE<span>LAB</span></a>
-
             <nav class="nav-links" id="nav-links">
                 <a href="../index.html#home">Inicio</a>
                 <a href="../index.html#projects">Proyectos</a>
@@ -114,47 +42,36 @@
                 <a href="../index.html#contact">Contacto</a>
                 <a href="/status/">Status</a>
             </nav>
-
             <div class="nav-actions">
-                <button class="theme-toggle" id="theme-toggle"
-                    aria-label="Cambiar tema">◐</button>
-                <button class="menu-toggle" id="menu-toggle"
-                    aria-label="Abrir menú" aria-expanded="false">☰</button>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema" title="Cambiar tema">◐</button>
+                <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
             </div>
         </div>
     </header>
-
     <main class="account-container">
         <div class="account-content">
-
             <div class="account-header">
-                <h1>Mi cuenta</h1>
-                <p>Gestiona tu Ultimate ID.</p>
+                <span class="section-label">ULTIMATE ID</span>
+                <h1>Mi cuenta.</h1>
+                <p>Información y permisos de tu cuenta de Ultimate Lab.</p>
             </div>
 
             <section class="account-card">
                 <h2>Información de la cuenta</h2>
-
-                <div id="account-message" class="account-message">
-                    Cargando información de tu cuenta...
-                </div>
-
+                <div id="account-message" class="account-message" role="status" aria-live="polite">Comprobando sesión...</div>
                 <div class="account-info" id="account-info" hidden>
                     <div class="info-item">
                         <span class="info-label">Correo electrónico</span>
                         <span class="info-value" id="account-email">—</span>
                     </div>
-
                     <div class="info-item">
                         <span class="info-label">Tipo de cuenta</span>
                         <span class="info-value" id="account-role">—</span>
                     </div>
-
                     <div class="info-item">
                         <span class="info-label">Ultimate ID</span>
                         <span class="info-value" id="account-id">—</span>
                     </div>
-
                     <div class="info-item">
                         <span class="info-label">Fecha de registro</span>
                         <span class="info-value" id="account-created">—</span>
@@ -164,35 +81,90 @@
 
             <section class="account-card">
                 <h2>Acciones</h2>
-
                 <div class="account-actions">
-                    <a href="/admin/" class="btn btn-primary admin-link"
-                        id="admin-link">Admin Center</a>
-
-                    <button class="btn btn-secondary" id="logout-button"
-                        type="button">Cerrar sesión</button>
+                    <a href="/status/admin/" class="btn btn-primary admin-link" id="admin-link">Administración de Status</a>
+                    <button class="btn btn-secondary" id="logout-button" type="button">Cerrar sesión</button>
                 </div>
             </section>
-
         </div>
     </main>
 
     <footer class="footer">
         <div class="container footer-content">
             <a href="../index.html" class="logo">ULTIMATE<span>LAB</span></a>
-
             <p>© <span id="current-year"></span> Ultimate Lab. Todos los derechos reservados.</p>
-
             <div class="footer-links">
                 <a href="/status/">Status</a>
-                <a href="https://github.com/ultimate-lab"
-                    target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://github.com/ultimate-lab" target="_blank" rel="noopener noreferrer">GitHub</a>
             </div>
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../ultimate-id.js"></script>
-<script src="../script.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="../ultimate-id.js" defer></script>
+    <script src="../script.js" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    const message = document.getElementById("account-message");
+    const info = document.getElementById("account-info");
+    const logoutButton = document.getElementById("logout-button");
+    const adminLink = document.getElementById("admin-link");
+
+    function showError(text) {
+        message.textContent = text;
+        message.className = "account-message error";
+    }
+
+    if (!window.UltimateID) {
+        showError("No se ha podido cargar Ultimate ID. Recarga la página.");
+        return;
+    }
+
+    try {
+        const user = await window.UltimateID.requireAuth();
+        if (!user) return;
+
+        let profile = await window.UltimateID.getProfile();
+
+        if (!profile) {
+            showError("Tu sesión está activa, pero no se ha encontrado tu perfil. Comprueba que el trigger de creación de perfiles está instalado en Supabase.");
+            return;
+        }
+
+        document.getElementById("account-email").textContent = profile.email || user.email || "—";
+        document.getElementById("account-role").textContent = profile.role === "admin" ? "Administrador" : "Usuario";
+        document.getElementById("account-id").textContent = profile.id || user.id;
+
+        const createdAt = profile.created_at || user.created_at;
+        document.getElementById("account-created").textContent = createdAt
+            ? new Date(createdAt).toLocaleDateString("es-ES", { dateStyle: "long" })
+            : "No disponible";
+
+        if (profile.role === "admin") {
+            adminLink.classList.add("visible");
+        }
+
+        info.hidden = false;
+        message.textContent = "Tu Ultimate ID está activo.";
+        message.className = "account-message";
+    } catch (error) {
+        showError(error.message || "No se pudo cargar la información de la cuenta.");
+    }
+
+    logoutButton.addEventListener("click", async () => {
+        logoutButton.disabled = true;
+        logoutButton.textContent = "Cerrando sesión...";
+        try {
+            const { error } = await window.UltimateID.logout();
+            if (error) throw error;
+            window.location.replace("/login/");
+        } catch (error) {
+            showError(error.message || "No se pudo cerrar la sesión.");
+            logoutButton.disabled = false;
+            logoutButton.textContent = "Cerrar sesión";
+        }
+    });
+});
+</script>
 </body>
 </html>
