@@ -55,8 +55,29 @@
             content: ""; height: 1px; flex: 1; background: var(--border);
         }
         .google-button {
-            width: 100%; min-height: 44px; display: flex;
-            align-items: center; justify-content: center;
+            width: 100%;
+            min-height: 58px;
+            padding: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+        }
+        .google-button:hover {
+            border-color: var(--accent);
+            background: var(--accent-light);
+            box-shadow: 0 8px 24px rgba(255,133,46,.08);
+        }
+        .google-button:focus-within {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+        }
+        .google-button iframe {
+            max-width: 100%;
         }
         @media (max-width: 520px) { .auth-card { padding: 25px 20px; } }
 </style>
