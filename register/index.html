@@ -56,25 +56,23 @@
         }
         .google-button {
             width: 100%;
-            min-height: 58px;
-            padding: 6px;
+            min-height: 44px;
+            padding: 0;
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+            overflow: visible;
+            background: transparent;
+            border: 0;
+            border-radius: 999px;
+            transition: box-shadow .2s ease;
         }
         .google-button:hover {
-            border-color: var(--accent);
-            background: var(--accent-light);
-            box-shadow: 0 8px 24px rgba(255,133,46,.08);
+            box-shadow: 0 0 0 4px rgba(255, 133, 46, .10);
         }
         .google-button:focus-within {
             outline: 2px solid var(--accent);
-            outline-offset: 3px;
+            outline-offset: 4px;
         }
         .google-button iframe {
             max-width: 100%;
@@ -147,11 +145,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const form = document.getElementById("register-form");
     const message = document.getElementById("auth-message");
     const button = document.getElementById("register-button");
-    const googleButton = document.getElementById("google-register-button");
 
     window.UltimateID.initializeGoogleButton("google-register-button", showMessage).catch(() => {
         // El error ya se muestra en el mensaje de autenticación.
-    });;
+    });
 
     function showMessage(text, type) {
         message.textContent = text;
