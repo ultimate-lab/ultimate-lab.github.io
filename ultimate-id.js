@@ -43,6 +43,19 @@
             });
         },
 
+        async loginWithGoogle() {
+            return await getClient().auth.signInWithOAuth({
+                provider: "google",
+                options: {
+                    redirectTo: window.location.origin + "/account/",
+                    queryParams: {
+                        access_type: "offline",
+                        prompt: "select_account"
+                    }
+                }
+            });
+        },
+
         async login(email, password) {
             return await getClient().auth.signInWithPassword({
                 email: email.trim(),
