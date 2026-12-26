@@ -108,12 +108,12 @@
                 container.innerHTML = "";
                 window.google.accounts.id.renderButton(container, {
                     type: "standard",
-                    theme: "outline",
+                    theme: "filled_black",
                     size: "large",
                     text: "continue_with",
-                    shape: "rectangular",
+                    shape: "pill",
                     logo_alignment: "left",
-                    width: Math.min(container.clientWidth || 400, 400),
+                    width: Math.min(Math.max(container.clientWidth - 14, 220), 400),
                     locale: "es"
                 });
             } catch (error) {
