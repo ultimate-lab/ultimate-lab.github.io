@@ -9,22 +9,11 @@
 // CONFIGURATION
 // ------------------------------------------------
 
-const SUPABASE_URL = "https://mtjijogvmfhzvzmovzoo.supabase.co";
-
-const SUPABASE_KEY =
-    "sb_publishable_ntBMhqNcdaL4QiZJ44Eqig_AKHtZref";
-
-const ADMIN_UID =
-    "1d652e99-9018-47c0-aadf-f3899cd45b3f";
+const supabaseClient = window.ultimateSupabaseClient;
+const UltimateID = window.UltimateID;
 
 const ACTIVITY_REFRESH_INTERVAL = 60000;
 const ACTIVITY_LIMIT = 100;
-
-
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
 
 
 // ------------------------------------------------
@@ -108,6 +97,7 @@ const activityLabels = {
 // ------------------------------------------------
 
 let currentUser = null;
+let currentProfile = null;
 
 let activityRefreshTimer = null;
 
@@ -198,11 +188,7 @@ function showNotification(message, isError = false) {
 
 
 function isAdmin() {
-
-    return Boolean(
-        currentUser &&
-        currentUser.id === ADMIN_UID
-    );
+    return currentProfile?.role === "admin";
 }
 
 
@@ -238,6 +224,7 @@ function startActivityRefresh() {
 function showLogin() {
 
     currentUser = null;
+    currentProfile = null;
 
     stopActivityRefresh();
 
@@ -249,31 +236,40 @@ function showLogin() {
 
 async function showDashboard(user) {
 
-    if (!user || user.id !== ADMIN_UID) {
-
-        await supabaseClient.auth.signOut();
-
+    if (!user) {
         showLogin();
-
-        loginError.textContent =
-            "No tienes permisos de administrador.";
-
         return;
     }
 
+    let profile;
 
-    // Evita cargar el dashboard dos veces
-    // cuando initialize y onAuthStateChange coinciden.
+    try {
+        profile = await UltimateID.getProfile();
+    } catch (error) {
+        await supabaseClient.auth.signOut();
+        showLogin();
+        loginError.textContent = "No se pudo comprobar el perfil: " + error.message;
+        return;
+    }
 
+    if (!profile || profile.role !== "admin") {
+        await supabaseClient.auth.signOut();
+        showLogin();
+        loginError.textContent = "Esta cuenta no tiene permisos de administrador.";
+        return;
+    }
+
+    // Evita cargar el dashboard dos veces cuando initialize y el evento de sesión coinciden.
     if (
         currentUser?.id === user.id &&
         !dashboardSection.hidden
     ) {
+        currentProfile = profile;
         return;
     }
 
-
     currentUser = user;
+    currentProfile = profile;
 
     loginSection.hidden = true;
 
@@ -333,17 +329,11 @@ loginForm.addEventListener("submit", async event => {
         }
 
 
-        if (data.user.id !== ADMIN_UID) {
-
-            await supabaseClient.auth.signOut();
-
-            throw new Error(
-                "Esta cuenta no tiene permisos de administrador."
-            );
-        }
-
-
         await showDashboard(data.user);
+
+        if (!isAdmin()) {
+            throw new Error("Esta cuenta no tiene permisos de administrador.");
+        }
 
 
     } catch (error) {
@@ -400,21 +390,9 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
 
 
     if (event === "SIGNED_IN" && session?.user) {
-
-        if (session.user.id === ADMIN_UID) {
-
-            // No bloquear el callback de autenticación
-            // con operaciones asíncronas.
-
-            void showDashboard(session.user);
-
-        } else {
-
-            void supabaseClient.auth.signOut();
-
-            showLogin();
-        }
-
+        // La autorización real se consulta en profiles, nunca desde user_metadata.
+        // No bloquear el callback de autenticación con operaciones asíncronas.
+        void showDashboard(session.user);
     }
 
 });
