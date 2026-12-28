@@ -203,7 +203,7 @@ a:focus-visible {
     padding: 135px 0 100px;
     text-align: center;
     background:
-        radial-gradient(ellipse at 28% 0%, rgba(255,122,47,.12), transparent 48%),
+        radial-gradient(ellipse at 28% 0%, rgba(54,139,255,.10), transparent 48%),
         radial-gradient(ellipse at 72% 0%, var(--accent-light), transparent 58%);
 }
 
@@ -691,7 +691,7 @@ a:focus-visible {
 }
 
 .back-to-top:hover {
-    background: var(--brand-orange);
+    background: var(--brand-blue);
 }
 
 /* REVEAL ANIMATIONS */
