@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" role="img" aria-labelledby="title">
+<title id="title">Ultimate Lab</title>
+<rect width="420" height="300" rx="18" fill="#050505"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M170 40h-20c-43 0-73 30-73 73v62c0 34 19 52 43 52 19 0 31-10 39-27l21-43h26" stroke="#FE7823" stroke-width="15"/>
+  <path d="M170 40h-17m17 0v22h-19" stroke="#FE7823" stroke-width="12"/>
+  <circle cx="128" cy="104" r="23" stroke="#FE7823" stroke-width="14"/>
+  <path d="M205 40h28c18 0 29 10 29 25 0 15-10 25-27 25h-6v37l44 76c10 17 2 32-17 32h-47" stroke="#5CE2E7" stroke-width="15"/>
+  <path d="M205 40h28" stroke="#5CE2E7" stroke-width="15"/>
+</g>
+<text x="210" y="278" text-anchor="middle" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="39" font-weight="800" letter-spacing="2">ULTIMATE LAB</text>
+</svg>
