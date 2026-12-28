@@ -116,7 +116,7 @@
 
     <header class="header">
         <div class="container header-content">
-            <a href="../index.html" class="logo">ULTIMATE<span>LAB</span></a>
+            <a href="/" class="brand-logo" aria-label="Ultimate Lab, inicio"><img src="/images/ultimate-lab-logo.webp" alt="Ultimate Lab" width="116" height="81"></a>
             <nav class="nav-links" id="nav-links">
                 <a href="../index.html#home">Inicio</a>
                 <a href="../index.html#projects">Proyectos</a>
@@ -125,7 +125,9 @@
                 <a href="/status/">Status</a>
             </nav>
             <div class="nav-actions">
-                <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema" title="Cambiar tema">◐</button>
+                
+                <a class="nav-account-link" id="nav-account-link" href="/login/">Iniciar sesión</a>
+<button class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema" title="Cambiar tema">◐</button>
                 <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
             </div>
         </div>
@@ -163,7 +165,7 @@
 
     <footer class="footer">
         <div class="container footer-content">
-            <a href="../index.html" class="logo">ULTIMATE<span>LAB</span></a>
+            <a href="/" class="brand-logo" aria-label="Ultimate Lab, inicio"><img src="/images/ultimate-lab-logo.webp" alt="Ultimate Lab" width="116" height="81"></a>
             <p>© <span id="current-year"></span> Ultimate Lab. Todos los derechos reservados.</p>
             <div class="footer-links">
                 <a href="/status/">Status</a>
@@ -174,6 +176,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="../ultimate-id.js?v=20261226-2" defer></script>
+    <script src="../navbar-auth.js" defer></script>
     <script src="../script.js" defer></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
