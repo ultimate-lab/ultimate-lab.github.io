@@ -85,8 +85,38 @@
                 <h2>Acciones</h2>
                 <div class="account-actions">
                     <a href="/status/admin/" class="btn btn-primary admin-link" id="admin-link">Administración de Status</a>
+                    <button class="btn btn-secondary admin-link" id="updates-admin-link" type="button" onclick="document.getElementById('updates-admin').scrollIntoView({behavior:'smooth'})">Gestionar updates</button>
                     <button class="btn btn-secondary" id="logout-button" type="button">Cerrar sesión</button>
                 </div>
+            </section>
+
+            <section class="account-card admin-link" id="updates-admin" style="display:none">
+                <h2>Esquemas de updates</h2>
+                <p style="color:var(--muted);margin:-8px 0 18px">Publica, modifica o elimina versiones de cualquiera de tus proyectos.</p>
+                <div id="updates-admin-message" class="account-message" role="status">Cargando gestor...</div>
+                <form id="update-form" style="display:grid;gap:12px;margin:18px 0">
+                    <input type="hidden" id="update-id">
+                    <label>Proyecto<select id="update-project" required style="width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text)">
+                        <option value="mygym|My GYM">My GYM</option>
+                        <option value="gamehub|GameHub">GameHub</option>
+                        <option value="ibag|iBag">iBag</option>
+                    </select></label>
+                    <label>Versión<input id="update-version" required placeholder="2.4.0" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text)"></label>
+                    <label>Título<input id="update-title" required placeholder="Nueva actualización" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text)"></label>
+                    <label>Resumen<textarea id="update-summary" rows="2" placeholder="Resumen breve..." style="width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text)"></textarea></label>
+                    <label>Detalles<textarea id="update-content" rows="5" placeholder="Cambios incluidos, mejoras y correcciones..." style="width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text)"></textarea></label>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                        <label>Tipo<select id="update-type" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text)">
+                            <option value="feature">Nueva función</option><option value="improvement">Mejora</option><option value="fix">Corrección</option><option value="security">Seguridad</option><option value="release">Lanzamiento</option>
+                        </select></label>
+                        <label>Estado<select id="update-status" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text)">
+                            <option value="published">Publicado</option><option value="draft">Borrador</option>
+                        </select></label>
+                    </div>
+                    <label>Fecha de publicación<input id="update-date" type="date" required style="width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text)"></label>
+                    <div class="account-actions"><button class="btn btn-primary" type="submit" id="update-save">Guardar versión</button><button class="btn btn-secondary" type="button" id="update-cancel">Limpiar</button></div>
+                </form>
+                <div id="updates-admin-list" style="display:grid;gap:10px"></div>
             </section>
         </div>
     </main>
@@ -145,6 +175,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         if (profile.role === "admin") {
             adminLink.classList.add("visible");
+            document.getElementById("updates-admin-link").classList.add("visible");
+            document.getElementById("updates-admin").style.display = "block";
+            initUpdatesAdmin();
         }
 
         info.hidden = false;
@@ -152,6 +185,30 @@ document.addEventListener("DOMContentLoaded", async () => {
         message.className = "account-message";
     } catch (error) {
         showError(error.message || "No se pudo cargar la información de la cuenta.");
+    }
+
+    async function initUpdatesAdmin() {
+        const db = window.ultimateSupabaseClient;
+        const form = document.getElementById("update-form");
+        const msg = document.getElementById("updates-admin-message");
+        const list = document.getElementById("updates-admin-list");
+        const fields = ["project","version","title","summary","content","type","status","date"];
+        const el = key => document.getElementById("update-" + key);
+        const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+        async function load() {
+            const {data,error}=await db.from("project_updates").select("*").order("release_date",{ascending:false}).order("created_at",{ascending:false});
+            if(error){msg.textContent=error.message;msg.className="account-message error";return;}
+            msg.textContent=data.length+" versiones registradas.";
+            list.innerHTML=data.map(row=>`<article style="padding:14px;border:1px solid var(--border);border-radius:12px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+                <div><strong>${esc(row.project_name)} · v${esc(row.version)}</strong><div style="color:var(--muted);font-size:13px">${esc(row.title)} · ${row.status==="published"?"Publicado":"Borrador"} · ${esc(row.release_date)}</div></div>
+                <div class="account-actions"><button type="button" class="btn btn-secondary" data-edit="${row.id}">Editar</button><button type="button" class="btn btn-secondary" data-delete="${row.id}">Borrar</button></div>
+            </article>`).join("") || "<p>No hay versiones todavía.</p>";
+            list.querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>{const r=data.find(x=>x.id===b.dataset.edit);el("id").value=r.id;el("project").value=r.project_slug+"|"+r.project_name;el("version").value=r.version;el("title").value=r.title;el("summary").value=r.summary||"";el("content").value=r.content||"";el("type").value=r.update_type;el("status").value=r.status;el("date").value=r.release_date;el("save").textContent="Guardar cambios";form.scrollIntoView({behavior:"smooth"});}));
+            list.querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",async()=>{if(!confirm("¿Eliminar esta versión? Esta acción no se puede deshacer."))return;const {error}=await db.from("project_updates").delete().eq("id",b.dataset.delete);if(error){msg.textContent=error.message;msg.className="account-message error";return;}await load();}));
+        }
+        function reset(){form.reset();el("id").value="";el("date").value=new Date().toISOString().slice(0,10);el("save").textContent="Guardar versión";}
+        form.addEventListener("submit",async e=>{e.preventDefault();const [slug,name]=el("project").value.split("|");const payload={project_slug:slug,project_name:name,version:el("version").value.trim(),title:el("title").value.trim(),summary:el("summary").value.trim(),content:el("content").value.trim(),update_type:el("type").value,status:el("status").value,release_date:el("date").value};const id=el("id").value;const {error}=id?await db.from("project_updates").update(payload).eq("id",id):await db.from("project_updates").insert(payload);if(error){msg.textContent=error.message;msg.className="account-message error";return;}msg.textContent="Versión guardada correctamente.";msg.className="account-message";reset();await load();});
+        document.getElementById("update-cancel").addEventListener("click",reset);reset();await load();
     }
 
     logoutButton.addEventListener("click", async () => {

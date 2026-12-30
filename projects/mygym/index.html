@@ -1,128 +1,28 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>My GYM | Ultimate Lab</title>
-
-    <meta name="description" content="My GYM es una aplicación para organizar rutinas de ejercicio y realizar un seguimiento de tus entrenamientos.">
-    <meta name="author" content="Ultimate Lab">
-    <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#111116">
-
-    <link rel="canonical" href="https://ultimate-lab.github.io/projects/mygym/">
-
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="My GYM | Ultimate Lab">
-    <meta property="og:description" content="Organiza tus entrenamientos con My GYM.">
-    <meta property="og:url" content="https://ultimate-lab.github.io/projects/mygym/">
-    <meta property="og:site_name" content="Ultimate Lab">
-    <meta property="og:image" content="https://ultimate-lab.github.io/images/mygym.png">
-
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="My GYM | Ultimate Lab">
-    <meta name="twitter:description" content="Organiza tus entrenamientos con My GYM.">
-    <meta name="twitter:image" content="https://ultimate-lab.github.io/images/mygym.png">
-
-    <link rel="stylesheet" href="../../styles.css">
-    <script src="../../script.js" defer></script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My GYM | Ultimate Lab</title>
+<meta name="description" content="My GYM es una aplicación para organizar rutinas de ejercicio y realizar un seguimiento de tus entrenamientos.">
+<meta name="author" content="Ultimate Lab"><meta name="robots" content="index, follow"><meta name="theme-color" content="#111116">
+<link rel="canonical" href="https://ultimate-lab.github.io/projects/mygym/">
+<meta property="og:type" content="website"><meta property="og:title" content="My GYM | Ultimate Lab"><meta property="og:description" content="Organiza tus entrenamientos con My GYM."><meta property="og:url" content="https://ultimate-lab.github.io/projects/mygym/"><meta property="og:site_name" content="Ultimate Lab"><meta property="og:image" content="https://ultimate-lab.github.io/images/mygym.png">
+<link rel="stylesheet" href="../../styles.css?v=blue-cyan-3"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../../script.js" defer></script>
+<style>
+.project-hero{padding:105px 20px 85px;text-align:center;background:radial-gradient(ellipse at 30% 0%,rgba(54,139,255,.13),transparent 55%),radial-gradient(ellipse at 70% 0%,var(--accent-light),transparent 60%)}
+.project-label{color:var(--accent);font-size:11px;font-weight:850;letter-spacing:2px}.project-hero h1{font-size:clamp(48px,8vw,76px);letter-spacing:-3px;margin:12px 0}.project-hero p{color:var(--muted);max-width:620px;margin:0 auto 28px}
+.project-about{padding:75px 0}.project-about-content{max-width:920px}.project-about h2{font-size:34px;letter-spacing:-1px;margin-bottom:16px}.project-about p{color:var(--muted);max-width:720px}.project-about img{width:100%;margin-top:30px;border-radius:20px;border:1px solid var(--border)}
+.updates-section{padding:80px 0;background:var(--surface)}.updates-wrap{max-width:920px;margin:auto}.updates-head{margin-bottom:30px}.updates-head h2{font-size:clamp(32px,5vw,44px);letter-spacing:-1.5px;margin:8px 0}.updates-head p{color:var(--muted)}
+.updates-list{display:grid;gap:16px}.update-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px;box-shadow:var(--shadow)}.update-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.update-version{font-size:14px;font-weight:850;color:var(--accent);letter-spacing:.5px}.update-date{font-size:12px;color:var(--muted)}.update-card h3{font-size:21px;margin:8px 0}.update-summary{color:var(--muted)}.update-details{white-space:pre-wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);font-size:14px}.update-tag{font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:850;padding:5px 9px;border-radius:7px;background:var(--accent-light);color:var(--accent)}.updates-empty{padding:28px;border:1px dashed var(--border);border-radius:16px;color:var(--muted);text-align:center}
+</style>
 </head>
-
 <body class="project-page">
-
-    <header class="header">
-        <div class="container header-content">
-
-            <a href="../../index.html" class="logo">
-                ULTIMATE<span>LAB</span>
-            </a>
-
-            <nav class="nav-links" id="nav-links">
-                <a href="../../index.html#home">Inicio</a>
-                <a href="../../index.html#projects">Proyectos</a>
-                <a href="../../index.html#about">Nosotros</a>
-                <a href="../../index.html#contact">Contacto</a>
-                <a href="/status/">Status</a>
-            </nav>
-
-            <div class="nav-actions">
-                <button class="theme-toggle" id="theme-toggle"
-                    aria-label="Cambiar tema" title="Cambiar tema">◐</button>
-
-                <button class="menu-toggle" id="menu-toggle"
-                    aria-label="Abrir menú" aria-expanded="false">☰</button>
-            </div>
-
-        </div>
-    </header>
-
-    <main>
-
-        <section class="project-hero">
-            <span class="project-label">ULTIMATE LAB / PROJECT 01</span>
-
-            <h1>My GYM</h1>
-
-            <p>
-                Tu entrenamiento, tus rutinas y tu progreso.
-                Todo organizado en una aplicación.
-            </p>
-
-            <a href="https://github.com/ultimate-lab/my-gym"
-               class="btn btn-primary"
-               target="_blank"
-               rel="noopener noreferrer">
-                Ver en GitHub ↗
-            </a>
-        </section>
-
-        <section class="project-about">
-            <div class="container project-about-content">
-
-                <h2>Sobre el proyecto</h2>
-
-                <p>
-                    My GYM es una aplicación diseñada para
-                    organizar rutinas de entrenamiento y
-                    realizar un seguimiento de los ejercicios.
-                </p>
-
-                <img src="../../images/mygym.png"
-                     alt="Captura de My GYM">
-
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="footer">
-        <div class="container footer-content">
-
-            <a href="../../index.html" class="logo">
-                ULTIMATE<span>LAB</span>
-            </a>
-
-            <p>
-                © <span id="current-year"></span> Ultimate Lab.
-                Todos los derechos reservados.
-            </p>
-
-            <div class="footer-links">
-                <a href="/status/">Status</a>
-                <a href="https://github.com/ultimate-lab"
-                   target="_blank"
-                   rel="noopener noreferrer">GitHub</a>
-            </div>
-
-        </div>
-    </footer>
-
-    <script>
-        document.getElementById("current-year").textContent =
-            new Date().getFullYear();
-    </script>
-
-</body>
-</html>
+<header class="header"><div class="container header-content"><a href="/" class="brand-logo" aria-label="Ultimate Lab, inicio"><img src="/images/ultimate-lab-logo.svg" alt="Ultimate Lab" width="116" height="81"></a><nav class="nav-links" id="nav-links"><a href="/#home">Inicio</a><a href="/#projects">Proyectos</a><a href="/#about">Nosotros</a><a href="/#contact">Contacto</a><a href="/status/">Status</a></nav><div class="nav-actions"><a class="nav-account-link" href="/account/">Mi cuenta</a><button class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema" title="Cambiar tema">◐</button><button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button></div></div></header>
+<main><section class="project-hero"><span class="project-label">ULTIMATE LAB / PROJECT 01</span><h1>My GYM</h1><p>Tu entrenamiento, tus rutinas y tu progreso. Todo organizado en una aplicación.</p><a href="https://github.com/ultimate-lab/my-gym" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Ver en GitHub ↗</a></section>
+<section class="project-about"><div class="container project-about-content"><h2>Sobre el proyecto</h2><p>My GYM es una aplicación diseñada para organizar rutinas de entrenamiento y realizar un seguimiento de los ejercicios.</p><img src="../../images/mygym.png" alt="Captura de My GYM"></div></section>
+<section class="updates-section" id="updates"><div class="container updates-wrap"><div class="updates-head"><span class="section-label">CHANGELOG</span><h2>Actualizaciones.</h2><p>Historial de versiones, novedades, mejoras y correcciones de My GYM.</p></div><div class="updates-list" id="updates-list"><div class="updates-empty">Cargando actualizaciones...</div></div></div></section></main>
+<footer class="footer"><div class="container footer-content"><a href="/" class="brand-logo"><img src="/images/ultimate-lab-logo.svg" alt="Ultimate Lab" width="116" height="81"></a><p>© <span id="current-year"></span> Ultimate Lab. Todos los derechos reservados.</p><div class="footer-links"><a href="/status/">Status</a><a href="https://github.com/ultimate-lab" target="_blank" rel="noopener noreferrer">GitHub</a></div></div></footer>
+<script>
+document.addEventListener("DOMContentLoaded",async()=>{const list=document.getElementById("updates-list");try{const db=window.supabase.createClient("https://mtjijogvmfhzvzmovzoo.supabase.co","sb_publishable_ntBMhqNcdaL4QiZJ44Eqig_AKHtZref");const {data,error}=await db.from("project_updates").select("version,title,summary,content,update_type,release_date").eq("project_slug","mygym").eq("status","published").order("release_date",{ascending:false}).order("created_at",{ascending:false});if(error)throw error;const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));const labels={feature:"Nueva función",improvement:"Mejora",fix:"Corrección",security:"Seguridad",release:"Lanzamiento"};list.innerHTML=data.length?data.map(x=>'<article class="update-card"><div class="update-top"><span class="update-version">VERSIÓN '+esc(x.version)+'</span><span class="update-date">'+new Date(x.release_date+"T12:00:00").toLocaleDateString("es-ES",{dateStyle:"long"})+'</span></div><h3>'+esc(x.title)+'</h3><div class="update-top"><p class="update-summary">'+esc(x.summary)+'</p><span class="update-tag">'+(labels[x.update_type]||"Actualización")+'</span></div>'+(x.content?'<div class="update-details">'+esc(x.content)+'</div>':'')+'</article>').join(""):'<div class="updates-empty">Todavía no hay actualizaciones publicadas. ¡Vuelve pronto!</div>';}catch(e){list.innerHTML='<div class="updates-empty">No se pudo cargar el historial de actualizaciones. Inténtalo más tarde.</div>';console.error(e);}});
+</script>
+</body></html>
